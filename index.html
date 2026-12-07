@@ -26,6 +26,7 @@
     box-shadow:0 1px 5px rgba(0,0,0,.4); }
   .title-box h1 { margin:0; font-size:16px; }
   .title-box p { margin:2px 0 0; font-size:11px; color:#555; }
+.leaflet-control-layers-list { max-height: 55vh; overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -66,27 +67,25 @@ L.polyline(RIVERS.shakujii.coords.map(function(c){return [c[1], c[0]];}),
   {color: '#1565c0', weight: 4.5, opacity: 0.95}).addTo(shakujiiLayer)
   .bindPopup('<b>石神井川</b><br>OpenStreetMap の河川データ');
 
-/* 暗渠レイヤー（17河川・暗渠地図トレース） */
-var ankyoLayer = L.layerGroup();
-['maeyatsu', 'maeyatsu_branch', 'tanibata', '蓮根川', '出井川', '千川上水', 'エンガ堀', '中用水', '百々向川', '赤塚川', '白子川'].forEach(function(k) {
-  var r = RIVERS[k]; if (!r || !r.coords) return;
+/* 暗渠レイヤー（河川ごとに表示・非表示を切替） */
+var riverLayers = {};
+function addRiver(r) {
+  var g = L.layerGroup();
   L.polyline(r.coords.map(function(c){return [c[1], c[0]];}),
-    {color: r.color, weight: 3.5, opacity: 0.95, dashArray: '8 6'}).addTo(ankyoLayer)
+    {color: r.color, weight: 3.5, opacity: 0.95, dashArray: '8 6'}).addTo(g)
     .bindPopup('<b>' + r.name + '（暗渠）</b><br>' + (r.kind === 'gpx' ? 'StravaのGPXデータに基づく流路' : '暗渠地図トレース（いたばしデザイン同好会）'));
+  riverLayers[r.name] = g;
+  g.addTo(map);
+}
+['maeyatsu', 'maeyatsu_branch', 'tanibata', '蓮根川', '出井川', '千川上水', 'エンガ堀', '中用水', '百々向川', '赤塚川', '白子川'].forEach(function(k) {
+  var r = RIVERS[k]; if (r && r.coords) addRiver(r);
 });
-Object.keys(EXTRA).forEach(function(k) {
-  var r = EXTRA[k];
-  L.polyline(r.coords.map(function(c){return [c[1], c[0]];}),
-    {color: r.color, weight: 3.5, opacity: 0.95, dashArray: '8 6'}).addTo(ankyoLayer)
-    .bindPopup('<b>' + r.name + '（暗渠）</b><br>暗渠地図トレース（いたばしデザイン同好会）');
-});
+Object.keys(EXTRA).forEach(function(k) { addRiver(EXTRA[k]); });
 
-sentoLayer.addTo(map); shakujiiLayer.addTo(map); ankyoLayer.addTo(map);
-L.control.layers(null, {
-  '銭湯24軒': sentoLayer,
-  '石神井川': shakujiiLayer,
-  '暗渠（18河川）': ankyoLayer
-}, {collapsed: false}).addTo(map);
+sentoLayer.addTo(map); shakujiiLayer.addTo(map);
+var overlays = {'銭湯24軒': sentoLayer, '石神井川': shakujiiLayer};
+Object.keys(riverLayers).forEach(function(n) { overlays[n] = riverLayers[n]; });
+L.control.layers(null, overlays, {collapsed: false}).addTo(map);
 
 /* 凡例 */
 var legend = L.control({position: 'bottomright'});
