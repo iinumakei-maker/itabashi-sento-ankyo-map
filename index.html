@@ -27,6 +27,10 @@
   .title-box h1 { margin:0; font-size:16px; }
   .title-box p { margin:2px 0 0; font-size:11px; color:#555; }
 .leaflet-control-layers-list { max-height: 55vh; overflow-y: auto; }
+.leaflet-control-layers-overlays .sw { display:inline-block; width:20px; height:0; border-top:3px solid #333; vertical-align:middle; margin:0 5px 0 2px; }
+.leaflet-control-layers-overlays .dash { border-top-style:dashed; }
+.leaflet-control-layers-overlays .dot { display:inline-block; width:13px; height:13px; border-radius:50%; background:#d32f2f; color:#fff; text-align:center; line-height:13px; font-size:8px; vertical-align:middle; margin:0 5px 0 2px; }
+.layers-foot { font-size:11px; color:#555; padding:2px 8px 6px; max-width:215px; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -69,12 +73,14 @@ L.polyline(RIVERS.shakujii.coords.map(function(c){return [c[1], c[0]];}),
 
 /* 暗渠レイヤー（河川ごとに表示・非表示を切替） */
 var riverLayers = {};
+var riverColors = {};
 function addRiver(r) {
   var g = L.layerGroup();
   L.polyline(r.coords.map(function(c){return [c[1], c[0]];}),
     {color: r.color, weight: 3.5, opacity: 0.95, dashArray: '8 6'}).addTo(g)
     .bindPopup('<b>' + r.name + '（暗渠）</b><br>' + (r.kind === 'gpx' ? 'StravaのGPXデータに基づく流路' : '暗渠地図トレース（いたばしデザイン同好会）'));
   riverLayers[r.name] = g;
+  riverColors[r.name] = r.color;
   g.addTo(map);
 }
 ['maeyatsu', 'maeyatsu_branch', 'tanibata', '蓮根川', '出井川', '千川上水', 'エンガ堀', '中用水', '百々向川', '赤塚川', '白子川'].forEach(function(k) {
@@ -83,33 +89,19 @@ function addRiver(r) {
 Object.keys(EXTRA).forEach(function(k) { addRiver(EXTRA[k]); });
 
 sentoLayer.addTo(map); shakujiiLayer.addTo(map);
-var overlays = {'銭湯24軒': sentoLayer, '石神井川': shakujiiLayer};
-Object.keys(riverLayers).forEach(function(n) { overlays[n] = riverLayers[n]; });
-L.control.layers(null, overlays, {collapsed: false}).addTo(map);
+function swHtml(color, dash) {
+  return '<span class="sw' + (dash ? ' dash' : '') + '" style="border-top-color:' + color + '"></span>';
+}
+var overlays = {};
+overlays['<span class="dot">1</span>銭湯24軒'] = sentoLayer;
+overlays[swHtml('#1565c0', false) + '石神井川'] = shakujiiLayer;
+Object.keys(riverLayers).forEach(function(n) { overlays[swHtml(riverColors[n], true) + n] = riverLayers[n]; });
+var layersCtl = L.control.layers(null, overlays, {collapsed: false}).addTo(map);
+var foot = L.DomUtil.create('div', 'layers-foot');
+foot.innerHTML = '暗渠18河川のうち7河川はStrava GPX、その他は暗渠地図トレース';
+layersCtl.getContainer().appendChild(foot);
 
-/* 凡例 */
-var legend = L.control({position: 'bottomright'});
-legend.onAdd = function() {
-  var d = L.DomUtil.create('div', 'legend');
-  var items = [['#1565c0', '石神井川（開渠）', ''],
-    ['#00695c', '前谷津川（本流）', 'dash'], ['#4db6ac', '前谷津川（支流）', 'dash'], ['#558b2f', '谷端川', 'dash'],
-    ['#e65100', '蓮根川', 'dash'], ['#6a1b9a', '出井川', 'dash'],
-    ['#4e342e', '千川上水', 'dash'], ['#ad1457', 'エンガ堀', 'dash'],
-    ['#283593', '中用水', 'dash'], ['#00838f', '百々向川', 'dash'],
-    ['#f9a825', '赤塚川', 'dash'],
-    ['#8d6e63', '白子川', 'dash'], ['#7cb342', 'こいど川', 'dash'],
-    ['#26a69a', '梶谷津川', 'dash'], ['#5e35b1', '前野川', 'dash'],
-    ['#9e9d24', '田柄川', 'dash'], ['#fb8c00', 'あげ堀', 'dash'],
-    ['#3949ab', '出端川', 'dash'], ['#c2185b', '中丸川', 'dash']];
-  var h = '<h4>凡例</h4><span class="dot">1</span>銭湯（番号はポップアップと対応）<br>';
-  items.forEach(function(it) {
-    h += '<span class="sw ' + it[2] + '" style="border-top-color:' + it[0] + '"></span>' + it[1] + '<br>';
-  });
-  h += '<span style="color:#555">暗渠18河川のうち7河川はStrava GPX、その他は暗渠地図トレース</span>';
-  d.innerHTML = h;
-  return d;
-};
-legend.addTo(map);
+
 
 /* データ出典 */
 var note = L.control({position: 'bottomleft'});
