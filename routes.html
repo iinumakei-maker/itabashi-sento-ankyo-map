@@ -17,6 +17,7 @@ html, body, #map { height: 100%; margin: 0; }
 .note-box { background: rgba(255,255,255,.9); padding: 6px 10px; border-radius: 6px; font-size: 11px; color: #333; max-width: 300px; line-height: 1.5; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .sento-icon { background:#d32f2f; color:#fff; border-radius:50%; text-align:center; line-height:24px; font-size:12px; font-weight:bold; border:2px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.5); }
 .cp-icon { background:#1565c0; color:#fff; border-radius:50%; text-align:center; line-height:20px; font-size:9px; font-weight:bold; border:1.5px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.5); }
+.taw-icon { background:#4e342e; color:#fff; border-radius:50%; text-align:center; line-height:26px; font-size:10px; font-weight:bold; border:2px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.5); }
 .yoshi-icon { background:#f9a825; color:#fff; border-radius:50%; text-align:center; line-height:24px; font-size:12px; font-weight:bold; border:2px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.5); }
 .start-dot { width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.5); }
 </style>
@@ -37,7 +38,7 @@ var reliefLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{
 var titleBox = L.control({position: 'topleft'});
 titleBox.onAdd = function() {
   var d = L.DomUtil.create('div', 'title-box');
-  d.innerHTML = '<h1>板橋ルートマップ</h1><p>坂1000・坂700・坂1200・区境34k・暗渠試走の5ルートと、坂ロゲのCP108ヶ所＋よしのや</p>';
+  d.innerHTML = '<h1>板橋ルートマップ</h1><p>坂1000・坂700・坂1200・区境34k・暗渠試走の5ルートと、坂ロゲのCP108ヶ所＋よしのや・TAW</p>';
   return d;
 };
 titleBox.addTo(map);
@@ -62,6 +63,10 @@ var yoshiIcon = L.divIcon({className: '', html: '<div class="yoshi-icon">よ</di
   iconSize: [24, 24], iconAnchor: [12, 12]});
 L.marker([35.78962, 139.63447], {icon: yoshiIcon}).addTo(sakarogeLayer)
   .bindPopup('<b>よしのやエイドステーション</b><br>500点（時間計測一時停止）');
+var tawIcon = L.divIcon({className: '', html: '<div class="taw-icon">TAW</div>',
+  iconSize: [26, 26], iconAnchor: [13, 13]});
+L.marker([35.74662, 139.71639], {icon: tawIcon}).addTo(sakarogeLayer)
+  .bindPopup('<b>Tokyo Ale Works Taproom Itabashi</b><br>受付・表彰パーティー会場');
 sakarogeLayer.addTo(map);
 var COLORS = {saka1000: '#e65100', kukyo34k: '#6a1b9a', ankyo: '#00838f', saka700: '#558b2f', saka1200: '#ad1457'};
 var trackLayers = {};
@@ -83,7 +88,7 @@ function swHtml(color) {
 var overlays = {};
 overlays[swHtml('#8bc34a') + '色別標高図（地理院）'] = reliefLayer;
 overlays['<span class="dot">1</span>銭湯24軒'] = sentoLayer;
-overlays['<span class="dot" style="background:#1565c0">1</span>坂ロゲCP（108）＋よしのや'] = sakarogeLayer;
+overlays['<span class="dot" style="background:#1565c0">1</span>坂ロゲCP（108）＋よしのや・TAW'] = sakarogeLayer;
 Object.keys(TRACKS).forEach(function(k) { overlays[swHtml(COLORS[k]) + TRACKS[k].name + '（' + TRACKS[k].km + 'km）'] = trackLayers[k]; });
 var layersCtl = L.control.layers(null, overlays, {collapsed: false}).addTo(map);
 var foot = L.DomUtil.create('div', 'layers-foot');
