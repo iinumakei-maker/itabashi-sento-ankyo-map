@@ -13,6 +13,7 @@ html, body, #map { height: 100%; margin: 0; }
 .leaflet-control-layers-list { max-height: 55vh; overflow-y: auto; }
 .leaflet-control-layers-overlays .sw { display:inline-block; width:20px; height:0; border-top:4px solid #333; vertical-align:middle; margin:0 5px 0 2px; }
 .leaflet-control-layers-overlays .dot { display:inline-block; width:13px; height:13px; border-radius:50%; background:#d32f2f; color:#fff; text-align:center; line-height:13px; font-size:8px; vertical-align:middle; margin:0 5px 0 2px; }
+.legend-toggle { display:block; width:100%; padding:6px 10px; font-size:12px; font-weight:bold; background:#fff; border:0; border-bottom:1px solid #ddd; cursor:pointer; text-align:left; }
 .layers-foot { font-size:11px; color:#555; padding:2px 8px 6px; max-width:215px; line-height:1.5; }
 .note-box { background: rgba(255,255,255,.9); padding: 6px 10px; border-radius: 6px; font-size: 11px; color: #333; max-width: 300px; line-height: 1.5; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .sento-icon { background:#d32f2f; color:#fff; border-radius:50%; text-align:center; line-height:24px; font-size:12px; font-weight:bold; border:2px solid #fff; box-shadow:0 0 3px rgba(0,0,0,.5); }
@@ -233,6 +234,19 @@ function toggleGpsOff() {
 var foot = L.DomUtil.create('div', 'layers-foot');
 foot.innerHTML = '丸い点は各ルートのスタート地点<br>坂ロゲCPの色は高低差（淡11m→濃26.5m）';
 layersCtl.getContainer().appendChild(foot);
+var legendBtn = L.DomUtil.create('button', 'legend-toggle');
+legendBtn.type = 'button';
+legendBtn.textContent = '凡例を隠す';
+layersCtl.getContainer().insertBefore(legendBtn, layersCtl.getContainer().firstChild);
+L.DomEvent.disableClickPropagation(legendBtn);
+legendBtn.addEventListener('click', function() {
+  var list = layersCtl.getContainer().querySelector('.leaflet-control-layers-list');
+  var hidden = list.style.display === 'none';
+  list.style.display = hidden ? '' : 'none';
+  foot.style.display = hidden ? '' : 'none';
+  legendBtn.textContent = hidden ? '凡例を隠す' : '凡例を表示';
+});
+
 var note = L.control({position: 'bottomleft'});
 note.onAdd = function() {
   var d = L.DomUtil.create('div', 'note-box');
