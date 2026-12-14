@@ -41,7 +41,7 @@ var redLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/sekishoku/{z}/{
 var titleBox = L.control({position: 'topleft'});
 titleBox.onAdd = function() {
   var d = L.DomUtil.create('div', 'title-box');
-  d.innerHTML = '<h1>板橋ルートマップ</h1><p>坂1000・坂700・坂1200・区境34k・暗渠試走の5ルートと、坂ロゲのCP108ヶ所＋よしのや・TAW</p>';
+  d.innerHTML = '<h1>板橋ルートマップ</h1><p>坂1000・坂700・坂1200・区境34k・暗渠試走の5ルートと、坂ロゲのCP108ヶ所＋よしのや・HASUNE FARM・TAW</p>';
   return d;
 };
 titleBox.addTo(map);
@@ -73,6 +73,10 @@ var yoshiIcon = L.divIcon({className: '', html: '<div class="yoshi-icon">よ</di
   iconSize: [24, 24], iconAnchor: [12, 12]});
 L.marker([35.78962, 139.63447], {icon: yoshiIcon}).addTo(sakarogeLayer)
   .bindPopup('<b>よしのやエイドステーション</b><br>500点（時間計測一時停止）');
+var hasuneIcon = L.divIcon({className: '', html: '<div class="yoshi-icon">H</div>',
+  iconSize: [24, 24], iconAnchor: [12, 12]});
+L.marker([35.780599, 139.677365], {icon: hasuneIcon}).addTo(sakarogeLayer)
+  .bindPopup('<b>THE HASUNE FARM エイドステーション</b><br>500点（時間計測一時停止）');
 var tawIcon = L.divIcon({className: '', html: '<div class="taw-icon">TAW</div>',
   iconSize: [26, 26], iconAnchor: [13, 13]});
 L.marker([35.74662, 139.71639], {icon: tawIcon}).addTo(sakarogeLayer)
@@ -107,7 +111,7 @@ var overlays = {};
 overlays[swHtml('#8bc34a') + '色別標高図（地理院）'] = reliefLayer;
 overlays[swHtml('#c62828') + '赤色立体図（地理院）'] = redLayer;
 overlays['<span class="dot">1</span>銭湯24軒'] = sentoLayer;
-overlays['<span class="dot" style="background:#1565c0">1</span>坂ロゲCP（108）＋よしのや・TAW'] = sakarogeLayer;
+overlays['<span class="dot" style="background:#1565c0">1</span>坂ロゲCP（108）＋よしのや・HASUNE FARM・TAW'] = sakarogeLayer;
 overlays[swHtml('#1e88e5') + '坂の上方向（矢印）'] = arrowLayer;
 Object.keys(TRACKS).forEach(function(k) { overlays[swHtml(COLORS[k]) + TRACKS[k].name + '（' + TRACKS[k].km + 'km）'] = trackLayers[k]; });
 var layersCtl = L.control.layers(null, overlays, {collapsed: false}).addTo(map);
