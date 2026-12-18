@@ -3,7 +3,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TTT 大倉→高尾山口 コースマップ</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+// GPX download
+document.getElementById('gpxBtn').onclick=()=>{
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const sched=wps.map(w=>{const m=w.time.match(/(\d+):(\d+)/);return{km:w.km,min:+m[1]*60+ +m[2]};});
+  const planMin=km=>{if(km<=sched[0].km)return sched[0].min;if(km>=sched[sched.length-1].km)return sched[sched.length-1].min;
+    for(let i=1;i<sched.length;i++)if(km<=sched[i].km){const a=sched[i-1],b=sched[i];return a.min+(b.min-a.min)*(km-a.km)/(b.km-a.km);}};
+  const ts=min=>{const s=Math.round(min*60);return `2026-12-20T${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}+09:00`;};
+  let g='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Muse" xmlns="http://www.topografix.com/GPX/1/1">\n';
+  g+='<metadata><name>TTT 大倉→高尾山口</name><desc>大倉7:35スタート予定。時刻は予定通過時刻。</desc></metadata>\n';
+  wps.forEach(w=>{g+=`<wpt lat="${w.lat.toFixed(6)}" lon="${w.lon.toFixed(6)}"><ele>${w.ele}</ele><name>${esc(w.name+' '+w.time)}</name><desc>${w.km}km</desc></wpt>\n`;});
+  g+='<trk><name>TTT 大倉→高尾山口</name><trkseg>\n';
+  route.forEach(p=>{g+=`<trkpt lat="${p[0].toFixed(5)}" lon="${p[1].toFixed(5)}"><ele>${p[2]}</ele><time>${ts(planMin(p[3]))}</time></trkpt>\n`;});
+  g+='</trkseg></trk></gpx>';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([g],{type:'application/gpx+xml'}));
+  a.download='TTT_大倉-高尾山口.gpx'; a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
 <style>
 body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222}
 header{padding:10px 14px;background:#14532d;color:#fff}
@@ -13,6 +31,7 @@ header .sub{font-size:13px;opacity:.92}
 #bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#f3f7f3;border-bottom:1px solid #d8e2d8;flex-wrap:wrap}
 #gpsBtn{font-size:15px;padding:9px 16px;border:0;border-radius:8px;background:#1565c0;color:#fff;font-weight:700}
 #gpsBtn.on{background:#c62828}
+#gpxBtn{font-size:15px;padding:9px 16px;border:0;border-radius:8px;background:#2e7d32;color:#fff;font-weight:700}
 #gpsInfo{font-size:13px;line-height:1.5}
 #profileWrap{padding:8px 10px 2px}
 #profile{width:100%;height:190px;display:block;touch-action:pan-y}
@@ -24,7 +43,7 @@ header .sub{font-size:13px;opacity:.92}
 <header><h1>TTT（丹沢to高尾）大倉 → 高尾山口</h1>
 <div class="sub" id="stats"></div></header>
 <div id="map"></div>
-<div id="bar"><button id="gpsBtn">現在位置を表示</button><div id="gpsInfo">ボタンを押すと現在位置とコース上の進捗を表示します</div></div>
+<div id="bar"><button id="gpsBtn">現在位置を表示</button><button id="gpxBtn">GPXダウンロード</button><div id="gpsInfo">ボタンを押すと現在位置とコース上の進捗を表示します</div></div>
 <div id="profileWrap"><canvas id="profile"></canvas></div>
 <div id="wpList"></div>
 <div class="note">ルートは登山道・東海自然歩道に沿って作成した参考ラインです（大倉尾根〜丹沢主脈〜姫次・黍殻山・焼山〜西野々〜石砂山・牧馬峠・石老山〜嵐山〜弁天橋〜小仏城山〜高尾山）。距離・獲得標高はルートデータからの算出値で、実際の記録とは差が出ます。現地の標識を優先してください。地図：国土地理院標準地図／色別標高図。</div>
