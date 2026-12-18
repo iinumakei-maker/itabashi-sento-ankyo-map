@@ -32,6 +32,7 @@ header .sub{font-size:13px;opacity:.92}
 #gpsBtn{font-size:15px;padding:9px 16px;border:0;border-radius:8px;background:#1565c0;color:#fff;font-weight:700}
 #gpsBtn.on{background:#c62828}
 #gpxBtn{font-size:15px;padding:9px 16px;border:0;border-radius:8px;background:#2e7d32;color:#fff;font-weight:700}
+#pdfBtn{font-size:15px;padding:9px 16px;border-radius:8px;background:#6a1b9a;color:#fff;font-weight:700;text-decoration:none}
 #gpsInfo{font-size:13px;line-height:1.5}
 #profileWrap{padding:8px 10px 2px}
 #profile{width:100%;height:190px;display:block;touch-action:pan-y}
@@ -43,7 +44,7 @@ header .sub{font-size:13px;opacity:.92}
 <header><h1>TTT（丹沢to高尾）大倉 → 高尾山口</h1>
 <div class="sub" id="stats"></div></header>
 <div id="map"></div>
-<div id="bar"><button id="gpsBtn">現在位置を表示</button><button id="gpxBtn">GPXダウンロード</button><div id="gpsInfo">ボタンを押すと現在位置とコース上の進捗を表示します</div></div>
+<div id="bar"><button id="gpsBtn">現在位置を表示</button><button id="gpxBtn">GPXダウンロード</button><a id="pdfBtn" href="ttt.pdf" download="TTT_大倉-高尾山口_コースマップ.pdf">PDFダウンロード</a><div id="gpsInfo">ボタンを押すと現在位置とコース上の進捗を表示します</div></div>
 <div id="profileWrap"><canvas id="profile"></canvas></div>
 <div id="wpList"></div>
 <div class="note">ルートは登山道・東海自然歩道に沿って作成した参考ラインです（大倉尾根〜丹沢主脈〜姫次・黍殻山・焼山〜西野々〜石砂山・牧馬峠・石老山〜嵐山〜弁天橋〜小仏城山〜高尾山）。距離・獲得標高はルートデータからの算出値で、実際の記録とは差が出ます。現地の標識を優先してください。地図：国土地理院標準地図／色別標高図。</div>
