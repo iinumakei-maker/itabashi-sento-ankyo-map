@@ -71,11 +71,12 @@ function cpColor(gain) {
   var rgb = lo.map(function(v, i) { return Math.round(v + (hi[i] - v) * t); });
   return {bg: 'rgb(' + rgb.join(',') + ')', fg: t > 0.45 ? '#fff' : '#0d2a6b'};
 }
+var cpMarkers = {};
 SAKAROGE.forEach(function(c) {
   var col = cpColor(c[5]);
   var icon = L.divIcon({className: '', html: '<div class="cp-icon" style="background:' + col.bg + ';color:' + col.fg + '">' + c[0] + '</div>',
     iconSize: [20, 20], iconAnchor: [10, 10]});
-  L.marker([c[3], c[4]], {icon: icon}).addTo(sakarogeLayer)
+  cpMarkers[c[0]] = L.marker([c[3], c[4]], {icon: icon}).addTo(sakarogeLayer)
     .bindPopup('<b>' + c[1] + '</b><br>' + c[2] + '点／高低差' + c[5] + 'm');
 });
 var yoshiIcon = L.divIcon({className: '', html: '<div class="yoshi-icon">よ</div>',
@@ -254,6 +255,15 @@ note.onAdd = function() {
   return d;
 };
 note.addTo(map);
+
+// ?cp=NN で指定CPにズームしてポップアップ表示（坂カードQR用）
+(function() {
+  var cp = new URLSearchParams(location.search).get('cp');
+  if (!cp || !cpMarkers[cp]) return;
+  var m = cpMarkers[cp];
+  map.setView(m.getLatLng(), 17);
+  setTimeout(function() { m.openPopup(); }, 300);
+})();
 </script>
 </body>
 </html>
