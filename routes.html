@@ -124,6 +124,11 @@ var legendBtn = L.DomUtil.create('button', 'legend-toggle');
 legendBtn.type = 'button';
 legendBtn.textContent = '凡例を隠す';
 layersCtl.getContainer().insertBefore(legendBtn, layersCtl.getContainer().firstChild);
+var pdfBtn = L.DomUtil.create('a', 'legend-toggle');
+pdfBtn.href = 'sakaroge_cp_map_a3.pdf'; pdfBtn.download = '坂ロゲCPマップ_A3横_108CP.pdf';
+pdfBtn.textContent = 'CPマップPDF（A3）をダウンロード'; pdfBtn.style.textDecoration = 'none'; pdfBtn.style.color = '#123'; pdfBtn.style.boxSizing = 'border-box';
+layersCtl.getContainer().insertBefore(pdfBtn, legendBtn.nextSibling);
+L.DomEvent.disableClickPropagation(pdfBtn);
 L.DomEvent.disableClickPropagation(legendBtn);
 legendBtn.addEventListener('click', function() {
   var list = layersCtl.getContainer().querySelector('.leaflet-control-layers-list');
