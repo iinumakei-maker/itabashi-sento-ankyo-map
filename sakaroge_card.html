@@ -27,7 +27,7 @@ function make(){
  img.onload=function(){
   x.fillStyle='#fff'; x.fillRect(0,0,1320,900);
   // front: left half of card image
-  x.drawImage(img,0,0,620,880,10,10,630,880);
+  x.drawImage(img,0,0,img.naturalWidth*620/1290,img.naturalHeight,10,10,630,880);
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
   // sticker
   x.fillStyle='#fff'; x.strokeStyle='#c83c28'; x.lineWidth=4;
