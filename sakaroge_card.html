@@ -41,4 +41,11 @@ function sendMail(){
  const body=['選手名: '+document.getElementById('name').value,'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし'].join('\n');
  location.href='mailto:iinumakei@gmail.com?subject='+encodeURIComponent('坂ロゲ記念カード申込')+'&body='+encodeURIComponent(body);
 }
+// URLパラメータで自動入力: ?account=名前&gain=984&time=3:58:12&list=2,3,6,66
+(function(){const q=new URLSearchParams(location.search);
+ if(q.get('account')){document.getElementById('nameType').value='account';toggleName();document.getElementById('name').value=q.get('account');}
+ if(q.get('gain'))document.getElementById('gain').value=q.get('gain');
+ if(q.get('time'))document.getElementById('time').value=q.get('time');
+ if(q.get('list'))document.getElementById('list').value=q.get('list');
+})();
 </script></body></html>
