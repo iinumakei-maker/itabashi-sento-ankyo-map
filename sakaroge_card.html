@@ -55,6 +55,7 @@ function make(){
   });
   document.getElementById('dl').style.display='block';
  };
+ img.onerror=function(){const i2=new Image();i2.onload=img.onload;i2.src=cardUrls[cp];};
  img.src=cardUrls[cp];
 }
 function download(){const a=document.createElement('a');a.download='sakaroge_memorial_card.png';a.href=document.getElementById('cv').toDataURL('image/png');a.click();}
