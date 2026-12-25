@@ -72,7 +72,7 @@ function download(){const a=document.createElement('a');a.download='sakaroge_mem
 function sendMail(){
  const qty=(1+document.getElementById('cpMulti').selectedOptions.length)*(+document.getElementById('qty').value||1);
  const multi=[...document.getElementById('cpMulti').selectedOptions].map(o=>o.text);
- const conf='注文内容の確認\n\n希望CP: '+cps[document.getElementById('cp').value]+(multi.length?'\n追加CP: '+multi.join(' / '):'')+'\n数量: '+qty+'枚\n合計金額: '+(300*qty)+'円（1枚300円）\n納期: 1〜2週間\n\nこの内容で運営へメールを送りますか？';
+ const conf='注文内容の確認\n\nカードの種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード')+'\n希望CP: '+cps[document.getElementById('cp').value]+(multi.length?'\n追加CP: '+multi.join(' / '):'')+'\n数量: '+qty+'枚\n合計金額: '+(300*qty)+'円（1枚300円）\n納期: 1〜2週間\n\nこの内容で運営へメールを送りますか？';
  if(!confirm(conf))return;
  if(document.getElementById('mail').checked&&(!document.getElementById('zip').value||!document.getElementById('addr').value||!document.getElementById('addrName').value)){alert('郵送希望の場合は郵便番号・住所・宛名を入力してください');return;}
  const cp=document.getElementById('cp').value;
