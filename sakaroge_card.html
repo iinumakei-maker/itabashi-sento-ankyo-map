@@ -35,11 +35,11 @@ function make(){
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
   // sticker
   x.fillStyle='#fff'; x.strokeStyle='#c83c28'; x.lineWidth=4;
-  x.beginPath(); x.roundRect(40,760,570,100,18); x.fill(); x.stroke();
+  x.beginPath(); x.roundRect(25,730,600,145,18); x.fill(); x.stroke();
   x.fillStyle='#c83c28'; x.font='bold 38px sans-serif';
-  x.fillText('登板証明 '+ds,48,788);
+  x.fillText('登板証明 '+ds,48,782);
   x.fillStyle='#222'; x.font='34px sans-serif';
-  x.fillText(document.getElementById('name').value+' 獲得標高 '+document.getElementById('gain').value+'m '+document.getElementById('time').value,48,834,560);
+  x.fillText(document.getElementById('name').value+' 獲得標高 '+document.getElementById('gain').value+'m '+document.getElementById('time').value,48,832,560);
   // back
   x.strokeStyle='#2e9e4f'; x.lineWidth=6;
   x.beginPath(); x.roundRect(670,18,630,864,36); x.stroke();
