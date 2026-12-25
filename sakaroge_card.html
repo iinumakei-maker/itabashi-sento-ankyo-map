@@ -14,6 +14,7 @@
 <button onclick="make()">記念カードを作成</button>
 <canvas id="cv" width="645" height="880"></canvas>
 <button id="dl" style="display:none" onclick="download()">データをダウンロード</button>
+<button onclick="sendMail()">運営へメールで申し込む</button>
 </main><script>
 const cps={};
 document.querySelectorAll('#cp option').forEach(o=>cps[o.value]=o.textContent);
@@ -35,4 +36,9 @@ function make(){
  document.getElementById('dl').style.display='block';
 }
 function download(){const a=document.createElement('a');a.download='sakaroge_memorial_card.png';a.href=document.getElementById('cv').toDataURL('image/png');a.click();}
+function sendMail(){
+ const cp=document.getElementById('cp').value;
+ const body=['選手名: '+document.getElementById('name').value,'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし'].join('\n');
+ location.href='mailto:iinumakei@gmail.com?subject='+encodeURIComponent('坂ロゲ記念カード申込')+'&body='+encodeURIComponent(body);
+}
 </script></body></html>
