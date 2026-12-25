@@ -12,7 +12,7 @@
 <label><input type="checkbox" id="mail" style="width:auto" onchange="document.getElementById('addrBox').style.display=this.checked?'block':'none'"> 実物カードの郵送を希望する</label>
 <div id="addrBox" style="display:none"><label>郵便番号</label><input id="zip" placeholder="例：173-0000"><label>郵送先住所</label><input id="addr" placeholder="都道府県・市区町村・番地・建物名"><label>宛名</label><input id="addrName" placeholder="宛名"></div>
 <button onclick="make()">記念カードを作成</button>
-<canvas id="cv" width="1290" height="1760"></canvas>
+<canvas id="cv" width="1290" height="880"></canvas>
 <button id="dl" style="display:none" onclick="download()">データをダウンロード</button>
 <button onclick="sendMail()">運営へメールで申し込む</button>
 </main><script>
@@ -25,22 +25,35 @@ function make(){
  const cp=document.getElementById('cp').value;
  const img=new Image(); img.crossOrigin='anonymous';
  img.onload=function(){
-  x.drawImage(img,0,0,1290,880);
-  // back: visited list
-  x.fillStyle='#fff'; x.fillRect(0,880,1290,880);
-  x.strokeStyle='#c83c28'; x.lineWidth=8; x.beginPath(); x.roundRect(28,908,1234,824,36); x.stroke();
-  x.fillStyle='#c83c28'; x.font='bold 52px sans-serif'; x.fillText('登った坂一覧',64,990);
-  x.fillStyle='#222'; x.font='36px sans-serif';
-  const list=document.getElementById('list').value.split(',').map(v=>v.trim()).filter(Boolean);
-  let ly=1060;
-  list.forEach(no=>{ if(ly>1680)return; x.fillText(cps[no]||('No.'+no),64,ly,1160); ly+=48; });
-  x.fillStyle='rgba(200,60,40,0.95)'; x.beginPath(); x.roundRect(28,760,1234,92,18); x.fill();
-  x.fillStyle='#fff'; x.font='bold 40px sans-serif';
+  x.fillStyle='#fff'; x.fillRect(0,0,1290,880);
+  // front: left half of card image
+  x.drawImage(img,0,0,645,880,0,0,645,880);
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
-  x.fillText('登板証明 '+ds+'  '+document.getElementById('name').value+'  獲得標高 '+document.getElementById('gain').value+'m  '+document.getElementById('time').value,48,820,1200);
+  // sticker
+  x.fillStyle='#fff'; x.strokeStyle='#c83c28'; x.lineWidth=4;
+  x.beginPath(); x.roundRect(28,742,589,112,18); x.fill(); x.stroke();
+  x.fillStyle='#c83c28'; x.font='bold 38px sans-serif';
+  x.fillText('登板証明 '+ds,48,788);
+  x.fillStyle='#222'; x.font='34px sans-serif';
+  x.fillText(document.getElementById('name').value+' 獲得標高 '+document.getElementById('gain').value+'m '+document.getElementById('time').value,48,834,560);
+  // back
+  x.strokeStyle='#2e9e4f'; x.lineWidth=6;
+  x.beginPath(); x.roundRect(660,15,615,850,36); x.stroke();
+  const list=document.getElementById('list').value.split(',').map(v=>v.trim()).filter(Boolean);
+  x.fillStyle='#c83c28'; x.beginPath(); x.roundRect(680,35,575,76,24); x.fill();
+  x.fillStyle='#fff'; x.font='bold 40px sans-serif';
+  x.fillText('登った坂一覧 '+list.length+'ヶ所',700,88);
+  x.fillStyle='#222'; x.font='28px sans-serif';
+  x.fillText(document.getElementById('name').value+' '+ds+' 獲得標高'+document.getElementById('gain').value+'m '+document.getElementById('time').value,700,150,560);
+  x.font='20px sans-serif';
+  const half=Math.ceil(list.length/2);
+  list.forEach((no,i)=>{
+    const col=i<half?0:1, row=i<half?i:i-half;
+    const label=(cps[no]||('No.'+no)).replace(/（\d+点）/,'');
+    x.fillText(label,700+col*290,190+row*21,280);
+  });
   document.getElementById('dl').style.display='block';
  };
- img.onerror=function(){x.fillStyle='#e8f6e3';x.fillRect(0,0,1290,880);x.fillStyle='#222';x.font='44px sans-serif';x.fillText(cps[cp],48,100,1200);document.getElementById('dl').style.display='block';};
  img.src=cardUrls[cp];
 }
 function download(){const a=document.createElement('a');a.download='sakaroge_memorial_card.png';a.href=document.getElementById('cv').toDataURL('image/png');a.click();}
