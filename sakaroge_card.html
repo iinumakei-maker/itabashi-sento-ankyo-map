@@ -44,6 +44,9 @@ function make(){
   x.fillText(document.getElementById('name').value+' 獲得標高 '+document.getElementById('gain').value+'m '+document.getElementById('time').value,48,838,560);
   }
   // back
+  if(document.getElementById('cardType').value==='normal'){
+    x.drawImage(img,img.naturalWidth*645/1290,0,img.naturalWidth*645/1290,img.naturalHeight,670,10,630,880);
+  } else {
   x.strokeStyle='#2e9e4f'; x.lineWidth=6;
   x.beginPath(); x.roundRect(670,18,630,864,36); x.stroke();
   const list=document.getElementById('list').value.split(',').map(v=>v.trim()).filter(Boolean);
@@ -59,6 +62,7 @@ function make(){
     const label=(cps[no]||('No.'+no)).replace(/（\d+点）/,'');
     x.fillText(label,710+col*295,193+row*21,285);
   });
+  }
   document.getElementById('dl').style.display='block';
  };
  img.onerror=function(){const i2=new Image();i2.onload=img.onload;i2.src=cardUrls[cp];};
