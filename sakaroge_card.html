@@ -15,6 +15,7 @@
 <label>追加で希望するCP（複数選択可）</label><select id="cpMulti" multiple size="6"></select>
 <label>枚数</label><input id="qty" type="number" min="1" value="1">
 <p>料金は1枚300円です。納期は1〜2週間です。</p>
+<label>カードの種類</label><select id="cardType"><option value="memorial">記念カード（登坂日入り）</option><option value="normal">通常カード</option></select>
 <button onclick="make()">記念カードを作成</button>
 <canvas id="cv" width="1320" height="900"></canvas>
 <button id="dl" style="display:none" onclick="download()">データをダウンロード</button>
@@ -33,6 +34,7 @@ function make(){
   // front: left half of card image
   x.drawImage(img,0,0,img.naturalWidth*620/1290,img.naturalHeight,10,10,630,880);
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
+  if(document.getElementById('cardType').value==='memorial'){
   // sticker
   x.fillStyle='#fff'; x.strokeStyle='#c83c28'; x.lineWidth=4;
   x.beginPath(); x.roundRect(38,760,594,105,18); x.fill(); x.stroke();
@@ -40,6 +42,7 @@ function make(){
   x.fillText('登坂日 '+ds,48,790);
   x.fillStyle='#222'; x.font='34px sans-serif';
   x.fillText(document.getElementById('name').value+' 獲得標高 '+document.getElementById('gain').value+'m '+document.getElementById('time').value,48,838,560);
+  }
   // back
   x.strokeStyle='#2e9e4f'; x.lineWidth=6;
   x.beginPath(); x.roundRect(670,18,630,864,36); x.stroke();
@@ -69,7 +72,7 @@ function sendMail(){
  if(!confirm(conf))return;
  if(document.getElementById('mail').checked&&(!document.getElementById('zip').value||!document.getElementById('addr').value||!document.getElementById('addrName').value)){alert('郵送希望の場合は郵便番号・住所・宛名を入力してください');return;}
  const cp=document.getElementById('cp').value;
- const body=['選手名: '+document.getElementById('name').value,'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,'希望CP(複数): '+[...document.getElementById('cpMulti').selectedOptions].map(o=>o.text).join(' / '),'枚数: '+((1+document.getElementById('cpMulti').selectedOptions.length)*(+document.getElementById('qty').value||1))+'枚','料金: '+(300*(1+document.getElementById('cpMulti').selectedOptions.length)*(+document.getElementById('qty').value||1))+'円（1枚300円、納期1〜2週間）','記念カード作成ページ: '+location.href,(document.getElementById('bank').checked?'銀行振込払い希望\n':'')+(document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし')].join('\n');
+ const body=['選手名: '+document.getElementById('name').value,'カード種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード'),'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,'希望CP(複数): '+[...document.getElementById('cpMulti').selectedOptions].map(o=>o.text).join(' / '),'枚数: '+((1+document.getElementById('cpMulti').selectedOptions.length)*(+document.getElementById('qty').value||1))+'枚','料金: '+(300*(1+document.getElementById('cpMulti').selectedOptions.length)*(+document.getElementById('qty').value||1))+'円（1枚300円、納期1〜2週間）','記念カード作成ページ: '+location.href,(document.getElementById('bank').checked?'銀行振込払い希望\n':'')+(document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし')].join('\n');
  location.href='mailto:iinumakei@gmail.com?subject='+encodeURIComponent('坂ロゲ記念カード申込')+'&body='+encodeURIComponent(body);
 }
 // URLパラメータで自動入力: ?account=名前&gain=984&time=3:58:12&list=2,3,6,66
