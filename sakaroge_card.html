@@ -27,11 +27,11 @@ function make(){
  img.onload=function(){
   x.fillStyle='#fff'; x.fillRect(0,0,1290,880);
   // front: left half of card image
-  x.drawImage(img,0,0,645,880,0,0,645,880);
+  x.drawImage(img,0,0,645,880,15,15,615,850);
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
   // sticker
   x.fillStyle='#fff'; x.strokeStyle='#c83c28'; x.lineWidth=4;
-  x.beginPath(); x.roundRect(28,742,589,112,18); x.fill(); x.stroke();
+  x.beginPath(); x.roundRect(35,742,575,112,18); x.fill(); x.stroke();
   x.fillStyle='#c83c28'; x.font='bold 38px sans-serif';
   x.fillText('登板証明 '+ds,48,788);
   x.fillStyle='#222'; x.font='34px sans-serif';
