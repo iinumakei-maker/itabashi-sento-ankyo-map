@@ -12,7 +12,7 @@
 <label><input type="checkbox" id="mail" style="width:auto" onchange="document.getElementById('addrBox').style.display=this.checked?'block':'none'"> 実物カードの郵送を希望する</label>
 <div id="addrBox" style="display:none"><label>郵便番号</label><input id="zip" placeholder="例：173-0000"><label>郵送先住所</label><input id="addr" placeholder="都道府県・市区町村・番地・建物名"><label>宛名</label><input id="addrName" placeholder="宛名"></div>
 <button onclick="make()">記念カードを作成</button>
-<canvas id="cv" width="1290" height="880"></canvas>
+<canvas id="cv" width="1290" height="1760"></canvas>
 <button id="dl" style="display:none" onclick="download()">データをダウンロード</button>
 <button onclick="sendMail()">運営へメールで申し込む</button>
 </main><script>
@@ -26,6 +26,14 @@ function make(){
  const img=new Image(); img.crossOrigin='anonymous';
  img.onload=function(){
   x.drawImage(img,0,0,1290,880);
+  // back: visited list
+  x.fillStyle='#fff'; x.fillRect(0,880,1290,880);
+  x.strokeStyle='#c83c28'; x.lineWidth=8; x.beginPath(); x.roundRect(28,908,1234,824,36); x.stroke();
+  x.fillStyle='#c83c28'; x.font='bold 52px sans-serif'; x.fillText('登った坂一覧',64,990);
+  x.fillStyle='#222'; x.font='36px sans-serif';
+  const list=document.getElementById('list').value.split(',').map(v=>v.trim()).filter(Boolean);
+  let ly=1060;
+  list.forEach(no=>{ if(ly>1680)return; x.fillText(cps[no]||('No.'+no),64,ly,1160); ly+=48; });
   x.fillStyle='rgba(200,60,40,0.95)'; x.beginPath(); x.roundRect(28,760,1234,92,18); x.fill();
   x.fillStyle='#fff'; x.font='bold 40px sans-serif';
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
