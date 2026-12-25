@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>坂ロゲ フィニッシュ</title>
+<style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:16px}input,button{width:100%;padding:12px;margin:8px 0;font-size:18px;box-sizing:border-box}button{background:#2e9e4f;color:#fff;border:0;border-radius:8px}</style></head><body>
+<h2>フィニッシュお疲れさまでした！</h2>
+<p>エントリー番号を入力すると、記念カード作成ページへ進みます。</p>
+<label>エントリー番号</label><input id="no" inputmode="numeric" placeholder="例：101">
+<button onclick="go()">記念カード作成へ</button>
+<p id="msg"></p>
+<script>
+async function go(){
+ const no=document.getElementById('no').value.trim();
+ if(!no){document.getElementById('msg').textContent='エントリー番号を入力してください';return;}
+ try{
+  const r=await fetch('sakaroge_players.json?ts='+Date.now());
+  const data=await r.json();
+  const p=data[no];
+  if(!p){document.getElementById('msg').textContent='そのエントリー番号のデータがまだありません。集計完了後に再度お試しください。';return;}
+  const q=new URLSearchParams({account:p.account||'',gain:p.gain||'',time:p.time||'',list:(p.list||[]).join(',')});
+  location.href='sakaroge_card.html?'+q.toString();
+ }catch(e){document.getElementById('msg').textContent='データ取得に失敗しました。集計完了後に再度お試しください。';}
+}
+</script></body></html>
