@@ -11,6 +11,7 @@
 <label>登った坂一覧（No.をカンマ区切り）</label><input id="list" placeholder="例：2,3,6,10,66">
 <label><input type="checkbox" id="mail" style="width:auto" onchange="document.getElementById('addrBox').style.display=this.checked?'block':'none'"> 実物カードの郵送を希望する（郵送希望の方は現金300円を運営に直接お支払いください）</label>
 <div id="addrBox" style="display:none"><label>郵便番号</label><input id="zip" placeholder="例：173-0000"><label>郵送先住所</label><input id="addr" placeholder="都道府県・市区町村・番地・建物名"><label>宛名</label><input id="addrName" placeholder="宛名"></div>
+<label><input type="checkbox" id="bank" style="width:auto"> 銀行振込払いを希望する（振込先は運営からメールでご案内します）</label>
 <button onclick="make()">記念カードを作成</button>
 <canvas id="cv" width="1320" height="900"></canvas>
 <button id="dl" style="display:none" onclick="download()">データをダウンロード</button>
@@ -60,7 +61,7 @@ function download(){const a=document.createElement('a');a.download='sakaroge_mem
 function sendMail(){
  if(document.getElementById('mail').checked&&(!document.getElementById('zip').value||!document.getElementById('addr').value||!document.getElementById('addrName').value)){alert('郵送希望の場合は郵便番号・住所・宛名を入力してください');return;}
  const cp=document.getElementById('cp').value;
- const body=['選手名: '+document.getElementById('name').value,'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし'].join('\n');
+ const body=['選手名: '+document.getElementById('name').value,'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,(document.getElementById('bank').checked?'銀行振込払い希望\n':'')+(document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし'].join('\n');
  location.href='mailto:iinumakei@gmail.com?subject='+encodeURIComponent('坂ロゲ記念カード申込')+'&body='+encodeURIComponent(body);
 }
 // URLパラメータで自動入力: ?account=名前&gain=984&time=3:58:12&list=2,3,6,66
