@@ -41,9 +41,11 @@ document.querySelectorAll('#memorialCp option').forEach(o=>cps[o.value]=o.textCo
 const cart=[];
 function toggleName(){const t=document.getElementById('nameType').value;document.getElementById('nameLabel').textContent=t==='real'?'本名':'NaviTabiアカウント名';document.getElementById('name').placeholder=t==='real'?'例：飯沼慶二':'例：板橋Fun Run ガチ';}
 function drawCard(cv,cp,type,done){
+ const seq=(cv._seq=(cv._seq||0)+1);
  const x=cv.getContext('2d');
  const img=new Image(); img.crossOrigin='anonymous';
  img.onload=function(){
+  if(cv._seq!==seq){if(done)done(false);return;}
   x.fillStyle='#fff'; x.fillRect(0,0,1320,900);
   x.drawImage(img,0,0,img.naturalWidth*620/1290,img.naturalHeight,10,10,630,880);
   const d=new Date(); const ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
@@ -67,23 +69,30 @@ function drawCard(cv,cp,type,done){
   x.fillStyle='#222'; x.font='28px sans-serif';
   x.fillText(document.getElementById('name').value+' '+ds+' 獲得標高'+document.getElementById('gain').value+'m '+document.getElementById('time').value,710,145,570);
   x.fillText('総合得点 '+document.getElementById('score').value+'点 歴代得点順位 '+document.getElementById('rank').value+'位/'+document.getElementById('rankTotal').value+'人中',710,185,570);
-  x.font='20px sans-serif';
-  const half=Math.ceil(list.length/2);
+  const cols=list.length>62?3:2;
+  const rows=Math.max(1,Math.ceil(list.length/cols));
+  const colW=590/cols;
+  const rowH=Math.min(21,640/rows);
+  x.font=Math.max(13,Math.min(20,rowH-1))+'px sans-serif';
   list.forEach((no,i)=>{
-    const col=i<half?0:1, row=i<half?i:i-half;
+    const col=Math.floor(i/rows), row=i%rows;
     const label=(cps[no]||('No.'+no)).replace(/（\d+点）/,'');
-    x.fillText(label,710+col*295,225+row*21,285);
+    x.fillText(label,710+col*colW,225+row*rowH,colW-8);
   });
   }
-  if(done)done();
+  if(done)done(true);
  };
- img.onerror=function(){const i2=new Image();i2.onload=img.onload;i2.src=cardUrls[cp];};
+ img.onerror=function(){if(cv._seq!==seq){if(done)done(false);return;}const i2=new Image();i2.onload=img.onload;i2.onerror=function(){if(done)done(false);};i2.src=cardUrls[cp];};
  img.src=cardUrls[cp];
 }
-function preview(type){drawCard(document.getElementById(type+'Cv'),document.getElementById(type+'Cp').value,type);}
+function preview(type){const cp=document.getElementById(type+'Cp').value;if(!cp||!cardUrls[cp])return;drawCard(document.getElementById(type+'Cv'),cp,type);}
+let previewTimer=null;
+function refreshPreviews(){clearTimeout(previewTimer);previewTimer=setTimeout(()=>{preview('memorial');preview('normal');},300);}
+['name','gain','time','score','rank','rankTotal','list'].forEach(id=>document.getElementById(id).addEventListener('input',refreshPreviews));
 function cartQty(){return cart.reduce((a,e)=>a+e.qty,0);}
 function addToCart(type){
  const cp=document.getElementById(type+'Cp').value;
+ if(!cp){alert('CPを選択してください');return;}
  const found=cart.find(e=>e.type===type&&e.cp===cp);
  if(found)found.qty++; else cart.push({type:type,cp:cp,qty:1});
  document.getElementById('cartCount').textContent=cartQty();
@@ -104,8 +113,9 @@ async function bulkDownload(){
  for(const e of cart){
   for(let k=0;k<e.qty;k++){
    const cv=document.createElement('canvas');cv.width=1320;cv.height=900;
-   await new Promise(res=>drawCard(cv,e.cp,e.type,res));
-   const a=document.createElement('a');a.download='sakaroge_'+e.type+'_No'+e.cp+'.png';a.href=cv.toDataURL('image/png');a.click();
+   const ok=await new Promise(res=>drawCard(cv,e.cp,e.type,res));
+   if(!ok){alert('No.'+e.cp+' のカード画像を読み込めませんでした');continue;}
+   try{const a=document.createElement('a');a.download='sakaroge_'+e.type+'_No'+e.cp+'.png';a.href=cv.toDataURL('image/png');a.click();}catch(err){alert('No.'+e.cp+' のダウンロードに失敗しました');}
    await new Promise(r=>setTimeout(r,400));
   }
  }
