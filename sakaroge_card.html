@@ -61,7 +61,7 @@ function make(){
   list.forEach((no,i)=>{
     const col=i<half?0:1, row=i<half?i:i-half;
     const label=(cps[no]||('No.'+no)).replace(/（\d+点）/,'');
-    x.fillText(label,710+col*295,193+row*21,285);
+    x.fillText(label,710+col*295,225+row*21,285);
   });
   }
   document.getElementById('dl').style.display='block';
