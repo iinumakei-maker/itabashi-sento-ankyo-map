@@ -79,7 +79,7 @@ function orderList(){
 function sendMail(){
  const ord=orderList(); const qty=ord.count;
  const multi=ord.items;
- const conf='注文内容の確認\n\nカードの種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード')+(multi.length?'\n追加CP: '+multi.join(' / '):'')+'\n数量: '+qty+'枚\n合計金額: '+(300*qty)+'円（1枚300円）\n納期: 1〜2週間\n支払い方法: '+(document.getElementById('bank').checked?'銀行振込':'現金（運営に直接）')+'\n\nこの内容で運営へメールを送りますか？';
+ const conf='注文内容の確認\n\n'+multi.join('\n')+'\n数量: '+qty+'枚\n合計金額: '+(300*qty)+'円（1枚300円）\n納期: 1〜2週間\n支払い方法: '+(document.getElementById('bank').checked?'銀行振込':'現金（運営に直接）')+'\n\nこの内容で運営へメールを送りますか？';
  if(!confirm(conf))return;
  if(document.getElementById('mail').checked&&(!document.getElementById('zip').value||!document.getElementById('addr').value||!document.getElementById('addrName').value)){alert('郵送希望の場合は郵便番号・住所・宛名を入力してください');return;}
  const cp=document.getElementById('cp').value;
