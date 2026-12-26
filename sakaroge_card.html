@@ -79,11 +79,11 @@ function orderList(){
 function sendMail(){
  const ord=orderList(); const qty=ord.count;
  const multi=ord.items;
- const conf='注文内容の確認\n\nカードの種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード')+'\n希望CP: '+cps[document.getElementById('cp').value]+(multi.length?'\n追加CP: '+multi.join(' / '):'')+'\n数量: '+qty+'枚\n合計金額: '+(300*qty)+'円（1枚300円）\n納期: 1〜2週間\n支払い方法: '+(document.getElementById('bank').checked?'銀行振込':'現金（運営に直接）')+'\n\nこの内容で運営へメールを送りますか？';
+ const conf='注文内容の確認\n\nカードの種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード')+(multi.length?'\n追加CP: '+multi.join(' / '):'')+'\n数量: '+qty+'枚\n合計金額: '+(300*qty)+'円（1枚300円）\n納期: 1〜2週間\n支払い方法: '+(document.getElementById('bank').checked?'銀行振込':'現金（運営に直接）')+'\n\nこの内容で運営へメールを送りますか？';
  if(!confirm(conf))return;
  if(document.getElementById('mail').checked&&(!document.getElementById('zip').value||!document.getElementById('addr').value||!document.getElementById('addrName').value)){alert('郵送希望の場合は郵便番号・住所・宛名を入力してください');return;}
  const cp=document.getElementById('cp').value;
- const body=['選手名: '+document.getElementById('name').value,'カード種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード'),'希望CP: '+cps[cp],'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,'CPごとの注文: '+orderList().items.join(' / '),'枚数: '+orderList().count+'枚','料金: '+(300*orderList().count)+'円（1枚300円、納期1〜2週間）','記念カード作成ページ: '+location.href,(document.getElementById('bank').checked?'銀行振込払い希望\n':'')+(document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし')].join('\n');
+ const body=['選手名: '+document.getElementById('name').value,'カード種類: '+(document.getElementById('cardType').value==='normal'?'通常カード':'記念カード'),'獲得標高: '+document.getElementById('gain').value+'m','経過時間: '+document.getElementById('time').value,'登った坂: '+document.getElementById('list').value,'CPごとの注文: '+orderList().items.join(' / '),'枚数: '+orderList().count+'枚','料金: '+(300*orderList().count)+'円（1枚300円、納期1〜2週間）','記念カード作成ページ: '+location.href,(document.getElementById('bank').checked?'銀行振込払い希望\n':'')+(document.getElementById('mail').checked?('郵送希望\n郵便番号: '+document.getElementById('zip').value+'\n住所: '+document.getElementById('addr').value+'\n宛名: '+document.getElementById('addrName').value):'郵送希望なし')].join('\n');
  location.href='mailto:iinumakei@gmail.com?subject='+encodeURIComponent('坂ロゲ記念カード申込')+'&body='+encodeURIComponent(body);
 }
 // URLパラメータで自動入力: ?account=名前&gain=984&time=3:58:12&list=2,3,6,66
