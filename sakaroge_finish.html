@@ -17,7 +17,7 @@ async function go(){
   const p=data[no]||Object.values(data).find(v=>v.account===no);
   if(!p){document.getElementById('msg').textContent='そのアカウント名のデータがまだありません。集計完了後に再度お試しください。';return;}
   const q=new URLSearchParams({account:p.account||'',gain:p.gain||'',time:p.time||'',list:(p.list||[]).join(','),score:p.score||'',rank:p.rank||'',rankTotal:p.rankTotal||'',rankSex:p.rankSex||'',rankSexTotal:p.rankSexTotal||'',cpScore:p.cpScore??'',combo:p.combo??'',penalty:p.penalty??'',invalid:p.invalid??'',invalidGain:p.invalidGain??''});
-  location.href='sakaroge_card.html?'+q.toString();
+  location.href='sakaroge_card.html?v=20261228b&'+q.toString();
  }catch(e){document.getElementById('msg').textContent='データ取得に失敗しました。集計完了後に再度お試しください。';}
 }
 </script></body></html>

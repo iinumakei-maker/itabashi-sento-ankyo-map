@@ -147,6 +147,7 @@ function sendMail(){
    const visited=new Set(q.get('list').split(',').map(v=>v.trim()).filter(Boolean));
    ['memorialCp','normalCp'].forEach(id=>{const sel=document.getElementById(id);[...sel.options].forEach(o=>{if(!visited.has(o.value))o.remove();});});
  }
+ if(q.get('account')){fetch('sakaroge_players.json?ts='+Date.now()).then(r=>r.json()).then(data=>{const p=data[q.get('account')]||Object.values(data).find(v=>v.account===q.get('account'));if(!p)return;['cpScore','combo','penalty','invalid','invalidGain'].forEach(id=>{const e=document.getElementById(id);if(e.value===''&&p[id]!==undefined){e.value=p[id];lock(id);}});}).catch(()=>{});}
  preview('memorial');preview('normal');
 })();
 </script></body></html>
