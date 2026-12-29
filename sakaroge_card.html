@@ -142,12 +142,19 @@ function sendMail(){
  ['cpScore','combo','penalty','invalid','invalidGain'].forEach(id=>{if(q.get(id)!==null&&q.get(id)!==''){document.getElementById(id).value=q.get(id);lock(id);}});
  const gs=document.getElementById('gainScore');const updGs=()=>{gs.value=(Number(document.getElementById('gain').value)||0)*10;};document.getElementById('gain').addEventListener('input',updGs);updGs();
  if(q.get('time')){document.getElementById('time').value=q.get('time');lock('time');}
- if(q.get('list')){
-   document.getElementById('list').value=q.get('list');lock('list');
-   const visited=new Set(q.get('list').split(',').map(v=>v.trim()).filter(Boolean));
-   ['memorialCp','normalCp'].forEach(id=>{const sel=document.getElementById(id);[...sel.options].forEach(o=>{if(!visited.has(o.value))o.remove();});});
- }
- if(q.get('account')){fetch('sakaroge_players.json?ts='+Date.now()).then(r=>r.json()).then(data=>{const p=data[q.get('account')]||Object.values(data).find(v=>v.account===q.get('account'));if(!p)return;['cpScore','combo','penalty','invalid','invalidGain'].forEach(id=>{const e=document.getElementById(id);if(e.value===''&&p[id]!==undefined){e.value=p[id];lock(id);}});}).catch(()=>{});}
+ const applyVisited=list=>{
+   const visited=new Set((list||[]).map(v=>String(v).trim()).filter(Boolean));
+   document.getElementById('list').value=[...visited].join(',');lock('list');
+   ['memorialCp','normalCp'].forEach(id=>{const sel=document.getElementById(id);[...sel.options].forEach(o=>{if(!visited.has(o.value))o.remove();});
+     if(!sel.options.length){const o=document.createElement('option');o.value='';o.textContent='訪問CPがありません';o.disabled=true;o.selected=true;sel.appendChild(o);}});
+   preview('memorial');preview('normal');
+ };
+ if(q.has('list'))applyVisited(q.get('list').split(','));
+ if(q.get('account')){fetch('sakaroge_players.json?ts='+Date.now()).then(r=>r.json()).then(data=>{const p=data[q.get('account')]||Object.values(data).find(v=>v.account===q.get('account'));if(!p)return;
+   ['gain','time','score','rank','rankTotal','rankSex','rankSexTotal','cpScore','combo','penalty','invalid','invalidGain'].forEach(id=>{if(p[id]!==undefined){document.getElementById(id).value=p[id];lock(id);}});
+   updGs();
+   if(Array.isArray(p.list))applyVisited(p.list);
+ }).catch(()=>{});}
  preview('memorial');preview('normal');
 })();
 </script></body></html>
