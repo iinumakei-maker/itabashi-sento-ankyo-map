@@ -3,11 +3,22 @@
 <style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:16px}input,button{width:100%;padding:12px;margin:8px 0;font-size:18px;box-sizing:border-box}button{background:#2e9e4f;color:#fff;border:0;border-radius:8px}</style></head><body>
 <h2>フィニッシュお疲れさまでした！</h2>
 <p>NaviTabiアカウント名を入力すると、記念カード作成ページへ進みます。</p><p>順位は全選手がフィニッシュするまでは暫定です。</p><p>フィニッシュ後、データが反映されるまで時間がかかる場合があります。</p>
+<div id="ownBox" style="display:none"><label>ご自分のNaviTabiアカウント名を入力してください</label><input id="own" placeholder="例：板橋Fun Run ガチ"><button onclick="showOwn()">表示する</button></div>
 <label>NaviTabiアカウント名</label><select id="no"><option value="">選択してください</option></select>
 <button onclick="go()">記念カード作成へ</button>
 <p id="msg"></p>
 <script>
-fetch('sakaroge_players.json?ts='+Date.now()).then(r=>r.json()).then(data=>{const sel=document.getElementById('no');Object.values(data).forEach(p=>{if(p.account){const o=document.createElement('option');o.value=p.account;o.textContent=p.displayName||p.account;sel.appendChild(o);}});});
+let players={};
+const params=new URLSearchParams(location.search);
+const isAdmin=params.get('admin')==='9gqy9wc2l3';
+const ownAccount=params.get('account')||'';
+function fillOptions(list){const sel=document.getElementById('no');sel.innerHTML='<option value="">選択してください</option>';list.forEach(p=>{const o=document.createElement('option');o.value=p.account;o.textContent=p.displayName||p.account;sel.appendChild(o);});if(list.length===1)sel.value=list[0].account;}
+function showOwn(){const name=document.getElementById('own').value.trim();const p=Object.values(players).find(v=>v.account===name||v.displayName===name);if(!p){document.getElementById('msg').textContent='そのアカウント名のデータがまだありません。集計完了後に再度お試しください。';fillOptions([]);return;}document.getElementById('msg').textContent='';fillOptions([p]);}
+fetch('sakaroge_players.json?ts='+Date.now()).then(r=>r.json()).then(data=>{players=data;const all=Object.values(data).filter(p=>p.account);
+ if(isAdmin){fillOptions(all);}
+ else if(ownAccount){const p=all.find(v=>v.account===ownAccount||v.displayName===ownAccount);fillOptions(p?[p]:[]);if(!p)document.getElementById('msg').textContent='データがまだありません。集計完了後に再度お試しください。';}
+ else{document.getElementById('ownBox').style.display='block';fillOptions([]);}
+});
 async function go(){
  const no=document.getElementById('no').value.trim();
  if(!no){document.getElementById('msg').textContent='NaviTabiアカウント名を入力してください';return;}
