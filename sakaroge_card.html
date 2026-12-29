@@ -108,6 +108,7 @@ function renderCart(){
 }
 function showCart(){renderCart();const b=document.getElementById('cartBox');b.style.display='block';b.scrollIntoView({behavior:'smooth'});}
 function payText(){return document.querySelector('input[name=pay]:checked').value==='bank'?'銀行振込（振込先は運営からご案内）':'運営に直接現金払い';}
+function countDownload(type,cp){try{fetch('https://countapi.mileshilliard.com/api/v1/hit/sakaroge-'+type+'-'+cp).catch(()=>{});}catch(e){}}
 async function bulkDownload(){
  if(!cart.length){alert('カートにカードを入れてください');return;}
  for(const e of cart){
@@ -115,7 +116,7 @@ async function bulkDownload(){
    const cv=document.createElement('canvas');cv.width=1320;cv.height=900;
    const ok=await new Promise(res=>drawCard(cv,e.cp,e.type,res));
    if(!ok){alert('No.'+e.cp+' のカード画像を読み込めませんでした');continue;}
-   try{const a=document.createElement('a');a.download='sakaroge_'+e.type+'_No'+e.cp+'.png';a.href=cv.toDataURL('image/png');a.click();}catch(err){alert('No.'+e.cp+' のダウンロードに失敗しました');}
+   try{const a=document.createElement('a');a.download='sakaroge_'+e.type+'_No'+e.cp+'.png';a.href=cv.toDataURL('image/png');a.click();countDownload(e.type,e.cp);}catch(err){alert('No.'+e.cp+' のダウンロードに失敗しました');}
    await new Promise(r=>setTimeout(r,400));
   }
  }
