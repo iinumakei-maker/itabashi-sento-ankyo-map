@@ -190,6 +190,17 @@ langBtn.addEventListener('click', function() {
   });
 });
 
+
+// タイトルを上辺中央へ
+(function(){var t=document.querySelector('.title-box');if(t){var c=t.parentElement;c.style.position='fixed';c.style.top='0';c.style.left='50%';c.style.transform='translateX(-50%)';c.style.margin='0';c.style.zIndex='1000';t.style.borderRadius='0 0 6px 6px';}})();
+// 凡例をドラッグ移動可能に
+(function(){var el=layersCtl.getContainer();var h=document.createElement('div');h.textContent='⠿ ドラッグで移動';h.style.cssText='padding:4px 10px;font-size:11px;color:#666;background:#f5f5f5;border-bottom:1px solid #ddd;cursor:move;text-align:center';el.insertBefore(h,el.firstChild);el.style.cursor='move';el.style.touchAction='none';
+ var sx,sy,ox=0,oy=0,dragging=false;
+ el.addEventListener('pointerdown',function(e){if(e.target.closest('input,button,a,label'))return;dragging=true;sx=e.clientX-ox;sy=e.clientY-oy;el.setPointerCapture(e.pointerId);});
+ el.addEventListener('pointermove',function(e){if(!dragging)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.transform='translate('+ox+'px,'+oy+'px)';});
+ el.addEventListener('pointerup',function(){dragging=false;});
+})();
+
 var note = L.control({position: 'bottomleft'});
 note.onAdd = function() {
   var d = L.DomUtil.create('div', 'note-box');
