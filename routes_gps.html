@@ -264,7 +264,7 @@ legendBtn.addEventListener('click', function() {
   var hidden = list.style.display === 'none';
   list.style.display = hidden ? '' : 'none';
   foot.style.display = hidden ? '' : 'none';
-  legendBtn.textContent = hidden ? '凡例を隠す' : '凡例を表示';
+  legendBtn.textContent = window.__langEn ? (hidden ? 'Hide legend' : 'Show legend') : (hidden ? '凡例を隠す' : '凡例を表示');
 });
 
 
@@ -280,7 +280,7 @@ var I18N = [
  ['CPマップPDF（A3）をダウンロード','Download CP map PDF (A3)'],
  ['丸い点は各ルートのスタート地点','Round dots are route start points'],
  ['坂ロゲCPの色は高低差（淡6m→濃21.5m）','Sakaloge CP colour = elevation gain (light 6m to dark 21.5m)'],
- ['赤色立体図（地理院）','Red relief map (GSI)'],
+ ['赤色立体図（地理院）','Red relief map (GSI)'],['色別標高図（地理院）','Coloured elevation map (GSI)'],['板橋ルートマップ（坂1000・坂700・坂1200・区境34k・暗渠試走・坂ロゲCP）','Itabashi Route Map (Saka 1000/700/1200, Ward Border 34k, Culvert Trial, Sakaloge CPs)'],
  ['銭湯24軒','24 sento bathhouses'],
  ['坂ロゲCP（108）＋よしのや・TAW','Sakaloge CPs (108) + Yoshinoya / TAW'],
  ['坂の上方向（矢印）','Uphill direction (arrows)'],
@@ -290,12 +290,18 @@ var langEn = false;
 langBtn.addEventListener('click', function() {
   langEn = !langEn;
   langBtn.textContent = langEn ? '日本語' : 'English';
-  document.querySelectorAll('body *').forEach(function(el) {
-    if (el.children.length) return;
+  window.__langEn = langEn;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(node) {
     I18N.forEach(function(pair) {
       var from = langEn ? pair[0] : pair[1], to = langEn ? pair[1] : pair[0];
-      if (el.textContent && el.textContent.indexOf(from) >= 0) el.textContent = el.textContent.split(from).join(to);
+      if (node.nodeValue.indexOf(from) >= 0) node.nodeValue = node.nodeValue.split(from).join(to);
     });
+  });
+  I18N.forEach(function(pair) {
+    var from = langEn ? pair[0] : pair[1], to = langEn ? pair[1] : pair[0];
+    if (document.title.indexOf(from) >= 0) document.title = document.title.split(from).join(to);
   });
 });
 
