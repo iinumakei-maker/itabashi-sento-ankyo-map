@@ -267,6 +267,38 @@ legendBtn.addEventListener('click', function() {
   legendBtn.textContent = hidden ? '凡例を隠す' : '凡例を表示';
 });
 
+
+var langBtn = L.DomUtil.create('button', 'legend-toggle');
+langBtn.type = 'button';
+langBtn.textContent = 'English';
+layersCtl.getContainer().insertBefore(langBtn, legendBtn);
+L.DomEvent.disableClickPropagation(langBtn);
+var I18N = [
+ ['板橋ルートマップ','Itabashi Route Map'],
+ ['坂1000・坂700・坂1200・区境34k・暗渠試走の5ルートと、坂ロゲのCP108ヶ所＋よしのや・TAW','5 routes (Saka 1000/700/1200, Ward Border 34k, Culvert Trial) and 108 Sakaloge CPs + Yoshinoya / TAW'],
+ ['凡例を表示','Show legend'],['凡例を隠す','Hide legend'],
+ ['CPマップPDF（A3）をダウンロード','Download CP map PDF (A3)'],
+ ['丸い点は各ルートのスタート地点','Round dots are route start points'],
+ ['坂ロゲCPの色は高低差（淡6m→濃21.5m）','Sakaloge CP colour = elevation gain (light 6m to dark 21.5m)'],
+ ['赤色立体図（地理院）','Red relief map (GSI)'],
+ ['銭湯24軒','24 sento bathhouses'],
+ ['坂ロゲCP（108）＋よしのや・TAW','Sakaloge CPs (108) + Yoshinoya / TAW'],
+ ['坂の上方向（矢印）','Uphill direction (arrows)'],
+ ['出典：背景地図は国土地理院タイル。ルートはGPXデータに基づく（表示用に簡略化）。','Source: GSI map tiles. Routes based on GPX data (simplified for display).']
+];
+var langEn = false;
+langBtn.addEventListener('click', function() {
+  langEn = !langEn;
+  langBtn.textContent = langEn ? '日本語' : 'English';
+  document.querySelectorAll('body *').forEach(function(el) {
+    if (el.children.length) return;
+    I18N.forEach(function(pair) {
+      var from = langEn ? pair[0] : pair[1], to = langEn ? pair[1] : pair[0];
+      if (el.textContent && el.textContent.indexOf(from) >= 0) el.textContent = el.textContent.split(from).join(to);
+    });
+  });
+});
+
 var note = L.control({position: 'bottomleft'});
 note.onAdd = function() {
   var d = L.DomUtil.create('div', 'note-box');
