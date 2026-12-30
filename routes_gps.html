@@ -253,8 +253,10 @@ foot.innerHTML = '丸い点は各ルートのスタート地点<br>坂ロゲCP�
 layersCtl.getContainer().appendChild(foot);
 var legendBtn = L.DomUtil.create('button', 'legend-toggle');
 legendBtn.type = 'button';
-legendBtn.textContent = '凡例を隠す';
+legendBtn.textContent = '凡例を表示';
 layersCtl.getContainer().insertBefore(legendBtn, layersCtl.getContainer().firstChild);
+layersCtl.getContainer().querySelector('.leaflet-control-layers-list').style.display = 'none';
+foot.style.display = 'none';
 var pdfBtn = L.DomUtil.create('a', 'legend-toggle');
 pdfBtn.href = 'sakaroge_cp_map_a3.pdf'; pdfBtn.download = '坂ロゲCPマップ_A3横_108CP.pdf';
 pdfBtn.textContent = 'CPマップPDF（A3）をダウンロード'; pdfBtn.style.textDecoration = 'none'; pdfBtn.style.color = '#123'; pdfBtn.style.boxSizing = 'border-box';
