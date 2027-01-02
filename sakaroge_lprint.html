@@ -26,8 +26,8 @@ function draw(){
  // 表面（左半分）を上段に90度回転
  x.save();x.translate(ox+cw/2,oy+ch/2);x.rotate(Math.PI/2);
  x.drawImage(img,0,0,hw,img.naturalHeight,-ch/2,-cw/2,ch,cw);x.restore();
- // 裏面（右半分）を下段に逆向き90度回転（折り・貼り合わせ時に向きが合う）
- x.save();x.translate(ox+cw/2,oy+ch*1.5);x.rotate(-Math.PI/2);
+ // 裏面（右半分）を下段に180度回転
+ x.save();x.translate(ox+cw/2,oy+ch*1.5);x.rotate(Math.PI/2);
  x.drawImage(img,hw,0,hw,img.naturalHeight,-ch/2,-cw/2,ch,cw);x.restore();
  if(document.getElementById('guides').checked){
   x.strokeStyle='#999';x.lineWidth=2;x.setLineDash([10,8]);
