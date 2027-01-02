@@ -81,7 +81,7 @@ SAKAROGE.forEach(function(c) {
   var icon = L.divIcon({className: '', html: '<div class="cp-icon" style="background:' + col.bg + ';color:' + col.fg + '">' + c[0] + '</div>',
     iconSize: [20, 20], iconAnchor: [10, 10]});
   cpMarkers[c[0]] = L.marker([c[3], c[4]], {icon: icon}).addTo(sakarogeLayer)
-    .bindPopup('<b>' + c[1] + '</b><br>' + c[2] + '点／高低差' + c[5] + 'm' + (c[6] ? '<br><img src="' + c[6] + '" alt="坂カード" style="width:320px;max-width:80vw;margin-top:6px;border-radius:8px">' : ''), {maxWidth: 360});
+    .bindPopup('<b>' + c[1] + '</b><br>' + c[2] + '点／高低差' + c[5] + 'm' + (c[6] ? '<br><span style="position:relative;display:inline-block;margin-top:6px"><img src="' + c[6] + '" alt="坂カード" draggable="false" oncontextmenu="return false" style="width:320px;max-width:80vw;border-radius:8px;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none"><span oncontextmenu="return false" style="position:absolute;inset:0;display:block"></span></span>' : ''), {maxWidth: 360});
 });
 var yoshiIcon = L.divIcon({className: '', html: '<div class="yoshi-icon">よ</div>',
   iconSize: [24, 24], iconAnchor: [12, 12]});
@@ -334,5 +334,5 @@ note.addTo(map);
   setTimeout(function() { m.openPopup(); }, 300);
 })();
 </script>
-</body>
+<script id="cp-card-protect">document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.leaflet-popup-content'))e.preventDefault();});document.addEventListener('dragstart',function(e){if(e.target.closest&&e.target.closest('.leaflet-popup-content'))e.preventDefault();});</script></body>
 </html>
