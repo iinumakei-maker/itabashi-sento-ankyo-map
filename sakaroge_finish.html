@@ -10,7 +10,7 @@
 <script>
 let players={};
 const params=new URLSearchParams(location.search);
-const isAdmin=params.get('admin')==='9gqy9wc2l3';
+const isAdmin=params.get('admin')==='08d699887a9b9de3';
 const ownAccount=params.get('account')||'';
 function fillOptions(list){const sel=document.getElementById('no');sel.innerHTML='<option value="">選択してください</option>';list.forEach(p=>{const o=document.createElement('option');o.value=p.account;o.textContent=p.displayName||p.account;sel.appendChild(o);});if(list.length===1)sel.value=list[0].account;}
 function prefixSearch(){const q=document.getElementById('own').value.trim().toLowerCase();const box=document.getElementById('candidates');if(!q){box.innerHTML='';fillOptions([]);return;}
