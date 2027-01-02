@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>坂カード コンビニL版プリント用データ作成</title><style>body{font-family:sans-serif;margin:0;background:#fffcf5;color:#333}main{max-width:680px;margin:auto;padding:20px}h1{color:#143c78;font-size:22px}label{display:block;margin:16px 0 4px;font-weight:bold}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}button{margin-top:16px;width:100%;padding:14px;background:#c83c28;color:#fff;border:0;border-radius:8px;font-size:18px}canvas{width:100%;margin-top:16px;border:1px solid #ccc;background:#fff}.note{font-size:14px;line-height:1.7}</style></head><body><main>
+<h1>坂カード コンビニL版プリント用データ作成</h1>
+<p class="note">記念カード作成ページでダウンロードしたカードデータ（表面・裏面が左右に並んだ画像）を選ぶと、コンビニのL版写真プリント（89×127mm）に表面・裏面をカード加工用サイズ（約88×63mm×2枚分）で配置した印刷用画像を作成します。印刷後は中央で切り分け、裏面同士を貼り合わせてカードにしてください。</p>
+<label>ダウンロードしたカードデータ</label>
+<input type="file" id="file" accept="image/*">
+<label>印刷方法</label>
+<select id="mode">
+<option value="95">フチなし印刷用（95%に縮小・枠が欠けにくい）</option>
+<option value="100">実寸（100%）</option>
+<option value="91">フチあり印刷用（約91%・実測57×81mm相当）</option>
+</select>
+<label><input type="checkbox" id="guides" checked style="width:auto"> カットガイド線を入れる</label>
+<canvas id="cv" width="1051" height="1500"></canvas>
+<button id="dl" disabled>印刷用画像をダウンロード（JPG）</button>
+<p class="note">コンビニのマルチコピー機で「写真プリント L版」を選び、ダウンロードした画像を印刷してください。フチなし用はプリント領域「フチなし」、フチあり用は「フチあり」を選んでください。日付印字は「なし」にしてください。</p>
+</main><script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');let img=null,baseName='sakaroge_card';
+function draw(){
+ x.fillStyle='#fff';x.fillRect(0,0,1051,1500);
+ if(!img)return;
+ const scale=+document.getElementById('mode').value/100;
+ // カード実寸 88x63mm を回転配置。L版 89x127mm = 1051x1500px(300dpi)
+ const cw=1039*scale,ch=744*scale; // 回転後の幅・高さ
+ const ox=(1051-cw)/2,oy=(1500-ch*2)/2;
+ const hw=img.naturalWidth/2;
+ // 表面（左半分）を上段に90度回転
+ x.save();x.translate(ox+cw/2,oy+ch/2);x.rotate(Math.PI/2);
+ x.drawImage(img,0,0,hw,img.naturalHeight,-ch/2,-cw/2,ch,cw);x.restore();
+ // 裏面（右半分）を下段に逆向き90度回転（折り・貼り合わせ時に向きが合う）
+ x.save();x.translate(ox+cw/2,oy+ch*1.5);x.rotate(-Math.PI/2);
+ x.drawImage(img,hw,0,hw,img.naturalHeight,-ch/2,-cw/2,ch,cw);x.restore();
+ if(document.getElementById('guides').checked){
+  x.strokeStyle='#999';x.lineWidth=2;x.setLineDash([10,8]);
+  x.strokeRect(ox,oy,cw,ch);x.strokeRect(ox,oy+ch,cw,ch);
+  x.beginPath();x.moveTo(0,750);x.lineTo(1051,750);x.stroke();x.setLineDash([]);
+ }
+ document.getElementById('dl').disabled=false;
+}
+document.getElementById('file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ baseName=f.name.replace(/\.[^.]+$/,'');
+ const url=URL.createObjectURL(f);const i=new Image();
+ i.onload=()=>{img=i;draw();URL.revokeObjectURL(url);};
+ i.src=url;
+});
+document.getElementById('mode').addEventListener('change',draw);
+document.getElementById('guides').addEventListener('change',draw);
+document.getElementById('dl').addEventListener('click',()=>{
+ const a=document.createElement('a');
+ a.download=baseName+'_L版プリント用.jpg';
+ a.href=cv.toDataURL('image/jpeg',0.95);a.click();
+});
+draw();
+</script></body></html>
